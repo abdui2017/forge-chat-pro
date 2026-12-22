@@ -1,4 +1,4 @@
-name: Build and Deploy Manus App to Pages
+name: Build and Deploy Forge Chat Pro to Pages
 on:
   push:
     branches: ["main"]
@@ -24,12 +24,10 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile --ignore-scripts
-      - name: Build exact Manus frontend
+      - name: Build Forge Chat Pro frontend
         env:
           NODE_ENV: production
           VITE_APP_TITLE: forge-chat-pro
-          VITE_OAUTH_PORTAL_URL: https://manus.im
-          VITE_APP_ID: github-pages
         run: |
           pnpm exec vite build --base=/forge-chat-pro/
           mkdir -p _gh_pages_out
